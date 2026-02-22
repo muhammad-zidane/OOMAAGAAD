@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMAGAD - Guardian Tales Content Creator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple:   #6B00CC;
+      --purple-d: #3D007A;
+      --purple-l: #9B30FF;
+      --yellow:   #FFD700;
+      --cyan:     #00E5FF;
+      --pink:     #FF4090;
+      --blue:     #4DA6FF;
+      --white:    #F0EAFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--purple-d);
+      color: var(--white);
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ========== NOISE TEXTURE OVERLAY ========== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ========== NAVBAR ========== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(61,0,122,0.7);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(155,48,255,0.3);
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--yellow), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--cyan); }
+
+    /* ========== HERO ========== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 5% 60px;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(155,48,255,0.15) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(155,48,255,0.15) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+
+    @keyframes gridMove {
+      0% { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Radial glow */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse, rgba(107,0,204,0.6) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .hero-logo-wrap {
+      width: 140px; height: 140px;
+      margin: 0 auto 2rem;
+      border-radius: 28px;
+      background: var(--purple);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 40px rgba(107,0,204,0.8), 0 0 80px rgba(0,229,255,0.2);
+      animation: logoFloat 4s ease-in-out infinite;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+      border-radius: 28px;
+    }
+
+    /* Game controller SVG inline */
+    .controller-icon {
+      width: 90px;
+      height: 90px;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); box-shadow: 0 0 40px rgba(107,0,204,0.8), 0 0 80px rgba(0,229,255,0.2); }
+      50% { transform: translateY(-12px) rotate(1deg); box-shadow: 0 20px 60px rgba(107,0,204,0.6), 0 0 100px rgba(0,229,255,0.3); }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--pink), var(--purple-l));
+      padding: 4px 16px;
+      border-radius: 50px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      letter-spacing: 8px;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--cyan) 60%, var(--white) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+      animation: fadeDown 0.8s ease 0.4s both;
+    }
+
+    .hero-tagline {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: rgba(240,234,255,0.6);
+      margin-bottom: 2rem;
+      animation: fadeDown 0.8s ease 0.6s both;
+    }
+
+    .hero-desc {
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: rgba(240,234,255,0.75);
+      animation: fadeDown 0.8s ease 0.8s both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeDown 0.8s ease 1s both;
+    }
+
+    .btn-primary {
+      padding: 14px 32px;
+      background: linear-gradient(90deg, var(--yellow), #FFA500);
+      color: #1a0040;
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 20px rgba(255,215,0,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(255,215,0,0.5); }
+
+    .btn-outline {
+      padding: 14px 32px;
+      background: transparent;
+      color: var(--cyan);
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 2px solid var(--cyan);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .btn-outline:hover { background: rgba(0,229,255,0.1); transform: translateY(-3px); box-shadow: 0 0 20px rgba(0,229,255,0.3); }
+
+    /* Floating particles */
+    .particles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      animation: particleFly linear infinite;
+    }
+    @keyframes particleFly {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ========== STATS ========== */
+    #stats {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 5%;
+      background: rgba(0,0,0,0.2);
+      border-top: 1px solid rgba(155,48,255,0.2);
+      border-bottom: 1px solid rgba(155,48,255,0.2);
+    }
+
+    .stats-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+    .stat-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 25%; bottom: 25%;
+      width: 1px;
+      background: rgba(155,48,255,0.3);
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', monospace;
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--yellow), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(240,234,255,0.5);
+      margin-top: 0.25rem;
+    }
+
+    /* ========== ABOUT ========== */
+    #about {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+    }
+
+    .section-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(240,234,255,0.75);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .gt-card {
+      background: linear-gradient(135deg, rgba(107,0,204,0.4), rgba(61,0,122,0.6));
+      border: 1px solid rgba(155,48,255,0.3);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gt-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(transparent 0deg, rgba(155,48,255,0.1) 60deg, transparent 120deg);
+      animation: rotateGlow 8s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .gt-card-inner { position: relative; z-index: 1; }
+    .gt-card-title {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--yellow);
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-bar { margin-bottom: 1.2rem; }
+    .skill-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+      color: rgba(240,234,255,0.8);
+    }
+    .skill-track {
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, var(--purple-l), var(--cyan));
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ========== CONTENT / VIDEOS ========== */
+    #content {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+      background: rgba(0,0,0,0.15);
+    }
+
+    .section-header { text-align: center; margin-bottom: 4rem; }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: linear-gradient(135deg, rgba(107,0,204,0.25), rgba(61,0,122,0.4));
+      border: 1px solid rgba(155,48,255,0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .video-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--cyan);
+      box-shadow: 0 20px 50px rgba(0,229,255,0.15);
+    }
+
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb-gt1 { background: linear-gradient(135deg, #1a0040, #6B00CC, #00E5FF); }
+    .thumb-gt2 { background: linear-gradient(135deg, #0d1b2a, #1e3a5f, #4DA6FF); }
+    .thumb-gt3 { background: linear-gradient(135deg, #2d0040, #8B0070, #FF4090); }
+
+    .play-btn {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .video-card:hover .play-btn { background: rgba(0,229,255,0.3); transform: scale(1.1); }
+
+    .video-info { padding: 1.25rem; }
+    .video-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.4rem;
+    }
+    .video-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      margin-bottom: 0.6rem;
+    }
+    .video-meta {
+      font-size: 0.8rem;
+      color: rgba(240,234,255,0.4);
+      display: flex; gap: 1rem;
+    }
+
+    /* ========== SOCIALS ========== */
+    #socials {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 5%;
+      text-align: center;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 2rem;
+      background: rgba(107,0,204,0.2);
+      border: 1px solid rgba(155,48,255,0.3);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      min-width: 200px;
+    }
+    .social-card:hover {
+      background: rgba(0,229,255,0.1);
+      border-color: var(--cyan);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(0,229,255,0.15);
+    }
+    .social-icon { font-size: 1.8rem; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(155,48,255,0.2);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(240,234,255,0.3);
+    }
+
+    footer span { color: var(--yellow); }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .nav-links { display: none; }
+      .stat-item:not(:last-child)::after { display: none; }
+    }
+
+    /* Glitch animation on title hover */
+    .hero-title:hover {
+      animation: glitch 0.3s linear;
+    }
+    @keyframes glitch {
+      0% { text-shadow: none; }
+      20% { text-shadow: -2px 0 var(--pink), 2px 0 var(--cyan); }
+      40% { text-shadow: 2px 0 var(--yellow); clip-path: inset(30% 0 50% 0); }
+      60% { text-shadow: -2px 0 var(--cyan); clip-path: inset(10% 0 80% 0); }
+      80% { text-shadow: 2px 0 var(--pink); clip-path: none; }
+      100% { text-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">OMAGAD</div>
+    <ul class="nav-links">
+      <li><a href="#about">Tentang</a></li>
+      <li><a href="#content">Konten</a></li>
+      <li><a href="#socials">Sosial</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-inner">
+      <!-- Logo recreation using SVG -->
+      <div class="hero-logo-wrap">
+        <svg class="controller-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top controller (yellow) -->
+          <g transform="translate(52,20) rotate(-30)">
+            <rect x="-18" y="-9" width="36" height="18" rx="9" fill="#FFD700"/>
+            <circle cx="10" cy="-3" r="4" fill="#00BCD4"/>
+            <line x1="-12" y1="0" x2="-4" y2="0" stroke="#6B00CC" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-8" y1="-4" x2="-8" y2="4" stroke="#6B00CC" stroke-width="2" stroke-linecap="round"/>
+            <!-- cable -->
+            <path d="M0,9 Q-5,20 -15,25" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Bottom controller (blue) -->
+          <g transform="translate(40,65) rotate(15)">
+            <rect x="-18" y="-9" width="36" height="18" rx="9" fill="#64B5F6"/>
+            <circle cx="10" cy="-3" r="4" fill="#FFD700"/>
+            <line x1="-12" y1="0" x2="-4" y2="0" stroke="#6B00CC" stroke-width="2" stroke-linecap="round"/>
+            <line x1="-8" y1="-4" x2="-8" y2="4" stroke="#6B00CC" stroke-width="2" stroke-linecap="round"/>
+            <!-- cable -->
+            <path d="M0,-9 Q5,-20 15,-28" stroke="#64B5F6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- connecting wire -->
+          <path d="M55,35 Q70,50 55,65 Q40,75 35,60" stroke="#FF4090" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-badge">⚔️ Guardian Tales Creator</div>
+      <h1 class="hero-title">OMAGAD</h1>
+      <p class="hero-tagline">Keep Strong All Time</p>
+      <p class="hero-desc">
+        Content creator Guardian Tales yang selalu hadir dengan konten tier list, tips & trick, event guide, dan kisah epik dari dunia Kanterbury. Bersama kita kuat!
+      </p>
+      <div class="hero-cta">
+        <a href="#content" class="btn-primary">🎮 Lihat Konten</a>
+        <a href="#socials" class="btn-outline">Ikuti OMAGAD</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-grid">
+      <div class="stat-item fade-in">
+        <span class="stat-number" data-target="12500">0</span>
+        <span class="stat-label">Subscriber</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number" data-target="350">0</span>
+        <span class="stat-label">Video</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number" data-target="2">0</span>
+        <span class="stat-label suffix">+ Tahun</span>
+      </div>
+      <div class="stat-item fade-in">
+        <span class="stat-number" data-target="98">0</span>
+        <span class="stat-label suffix">% Positif</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p class="section-label">// tentang kreator</p>
+        <h2 class="section-title">Petualang Kanterbury yang Berbagi Cerita</h2>
+        <p>OMAGAD adalah konten kreator Guardian Tales yang berdedikasi memberikan panduan lengkap untuk membantu para Guardian berkembang di dunia Kanterbury. Dari tier list hero terbaru hingga strategi dungeon, semua ada di sini.</p>
+        <p>Dengan semangat <strong style="color:var(--yellow)">"Keep Strong All Time"</strong>, setiap konten dibuat dengan detail dan riset mendalam agar kamu bisa bermain lebih optimal — baik solo maupun co-op.</p>
+        <a href="#content" class="btn-primary" style="display:inline-block; margin-top:1rem;">🗡️ Jelajahi Konten</a>
+      </div>
+
+      <div class="about-visual fade-in">
+        <div class="gt-card">
+          <div class="gt-card-inner">
+            <p class="gt-card-title">// SKILL KONTEN</p>
+
+            <div class="skill-bar">
+              <div class="skill-name"><span>Tier List & Review</span><span>95%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-name"><span>Tips & Trick</span><span>90%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-name"><span>Event Guide</span><span>88%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-name"><span>Gameplay & Story</span><span>92%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-name"><span>PvP Strategy</span><span>85%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT / VIDEOS -->
+  <section id="content">
+    <div class="section-header fade-in">
+      <p class="section-label">// konten terbaru</p>
+      <h2 class="section-title">Pilihan Video Guardian Tales</h2>
+    </div>
+
+    <div class="cards-grid">
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt1">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">🏆 Tier List</p>
+          <p class="video-title">Tier List Hero Terbaik 2025 — Siapa yang Wajib di Pull?</p>
+          <div class="video-meta"><span>👁 45.2K</span><span>⏱ 18:32</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt2">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">⚡ Tips & Trick</p>
+          <p class="video-title">5 Cara Farming Rubies Gratis yang Wajib Kamu Tahu</p>
+          <div class="video-meta"><span>👁 38.7K</span><span>⏱ 12:15</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt3">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">🎯 Event Guide</p>
+          <p class="video-title">Complete Guide Event Terbaru — Jangan Sampai Miss!</p>
+          <div class="video-meta"><span>👁 29.1K</span><span>⏱ 22:08</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt1" style="background: linear-gradient(135deg,#1a2a00,#3a5c00,#a0d000)">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">⚔️ PvP</p>
+          <p class="video-title">Strategi PvP Anti Kalah — Build dan Kombo Terbaik</p>
+          <div class="video-meta"><span>👁 52.3K</span><span>⏱ 25:47</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt2" style="background: linear-gradient(135deg,#2a0010,#6b0030,#ff0060)">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">📖 Story</p>
+          <p class="video-title">Lore Guardian Tales Lengkap — Misteri Dunia Kanterbury</p>
+          <div class="video-meta"><span>👁 33.5K</span><span>⏱ 31:20</span></div>
+        </div>
+      </div>
+
+      <div class="video-card fade-in">
+        <div class="video-thumb thumb-gt3" style="background: linear-gradient(135deg,#001a2a,#003a6b,#0060ff)">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <p class="video-tag">💡 Build Guide</p>
+          <p class="video-title">Build Optimal Semua Tipe Hero — Damage Maksimal!</p>
+          <div class="video-meta"><span>👁 61.8K</span><span>⏱ 28:53</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIALS -->
+  <section id="socials">
+    <div class="section-header fade-in">
+      <p class="section-label">// temukan kami</p>
+      <h2 class="section-title">Bergabung di Komunitas OMAGAD</h2>
+      <p style="color:rgba(240,234,255,0.6); max-width:500px; margin:1rem auto 0; font-size:1rem; line-height:1.7;">
+        Ikuti channel dan komunitas OMAGAD untuk update konten terbaru, diskusi strategi, dan event komunitas bersama para Guardian!
+      </p>
+    </div>
+
+    <div class="social-links">
+      <a href="https://youtube.com/@oomaagadd_28?si=fqJWgp8eEbKZhY-F" target="_blank" class="social-card fade-in">
+        <span class="social-icon">📺</span>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:2px;color:rgba(240,234,255,0.5);margin-bottom:2px">YOUTUBE</div>
+          <div>@oomaagadd_28</div>
+        </div>
+      </a>
+      <a href="https://www.tiktok.com/@oomaagaad28?_r=1&_t=ZS-942cPSf9eIH" target="_blank" class="social-card fade-in">
+        <span class="social-icon">📱</span>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:2px;color:rgba(240,234,255,0.5);margin-bottom:2px">TIKTOK</div>
+          <div>@oomaagaad28</div>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/oomaagaad28?igsh=MXJhamp6bGMxdm0wZw==" target="_blank" class="social-card fade-in">
+        <span class="social-icon">📸</span>
+        <div>
+          <div style="font-size:0.7rem;letter-spacing:2px;color:rgba(240,234,255,0.5);margin-bottom:2px">INSTAGRAM</div>
+          <div>@oomaagaad28</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>OMAGAD</span> &nbsp;·&nbsp; Keep Strong All Time &nbsp;·&nbsp; Guardian Tales Indonesia</p>
+  </footer>
+
+  <script>
+    // ===== PARTICLES =====
+    const container = document.getElementById('particles');
+    const colors = ['#FFD700','#00E5FF','#FF4090','#9B30FF','#4DA6FF'];
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.bottom = '0';
+      p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.opacity = '0';
+      container.appendChild(p);
+    }
+
+    // ===== INTERSECTION OBSERVER =====
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Animate skill bars
+          entry.target.querySelectorAll('.skill-fill').forEach(bar => {
+            setTimeout(() => { bar.style.width = bar.dataset.width + '%'; }, 200);
+          });
+
+          // Count up numbers
+          entry.target.querySelectorAll('[data-target]').forEach(el => {
+            const target = +el.dataset.target;
+            const suffix = el.nextElementSibling?.classList.contains('suffix')
+              ? (el.nextElementSibling.innerText.replace(el.dataset.target,'')) : '';
+            let current = 0;
+            const step = target / 80;
+            const timer = setInterval(() => {
+              current = Math.min(current + step, target);
+              el.textContent = Math.floor(current).toLocaleString('id');
+              if (current >= target) clearInterval(timer);
+            }, 20);
+          });
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // ===== COUNT UP for stats specifically =====
+    const statObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('[data-target]').forEach(el => {
+            const target = +el.dataset.target;
+            let current = 0;
+            const step = Math.max(target / 60, 1);
+            const timer = setInterval(() => {
+              current = Math.min(current + step, target);
+              el.textContent = Math.floor(current).toLocaleString('id');
+              if (current >= target) {
+                clearInterval(timer);
+                el.textContent = target.toLocaleString('id');
+              }
+            }, 25);
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    document.querySelectorAll('#stats .stat-item').forEach(el => statObserver.observe(el));
+  </script>
+</body>
+</html>
